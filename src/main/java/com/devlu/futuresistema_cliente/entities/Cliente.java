@@ -58,6 +58,11 @@ public class Cliente {
     @JoinColumn(name = "endereco_id", unique = true) // 'unique = true' garante o mapeamento One-to-One do lado do cliente
     private Endereco endereco;
 
+    // 🔹 Construtor com ID (necessário para conversão em mapeamentos/parsers)
+    public Cliente(Long id) {
+        this.id = id;
+    }
+
     // Construtor padrão (necessário para JPA)
     public Cliente() {
     }

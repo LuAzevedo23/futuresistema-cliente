@@ -1,0 +1,90 @@
+/* -------------------------------------------------- */
+/* Fonte */
+/* -------------------------------------------------- */
+/* Atenção: @import do Google Fonts não funciona direto no CSS JavaFX */
+/* Recomendo usar fonte padrão do sistema parecida com Inter */
+.root, .background {
+    -fx-background-color: #E5E7EB; /* Cinza Claro */
+    -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    -fx-font-size: 14px; /* Tamanho base da fonte */
+}
+
+/* -------------------------------------------------- */
+/* Contêiner raiz com espaçamento geral da tela */
+/* -------------------------------------------------- */
+.root {
+    -fx-padding: 20px;
+}
+
+/* -------------------------------------------------- */
+/* MenuBar principal */
+/* -------------------------------------------------- */
+.menu-bar {
+    -fx-background-color: rgba(255, 255, 255, 0.95); /* branco leve com transparência */
+    -fx-padding: 10px 20px;
+    -fx-border-color: #034159;
+    -fx-border-width: 2px;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, #034159, 10, 0.5, 0, 0); /* sombra azul */
+}
+
+/* Itens do menu principal */
+.menu-bar > .menu > .menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #034159;
+    -fx-font-weight: 600;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.menu-bar > .menu > .menu-item:hover {
+    -fx-background-color: #e6f2f4;
+}
+
+/* Itens do menu principal (menu-bar > menu > menu-item) */
+.menu-bar > .menu > .menu-item {
+    -fx-background-color: white;
+    -fx-text-fill: black;
+    -fx-padding: 6px 12px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-cursor: hand;
+}
+
+.menu-bar > .menu > .menu-item:hover {
+    -fx-background-color: #dcdcdc;
+}
+
+/* -------------------------------------------------- */
+/* Dropdown/menu suspenso (context-menu e submenus) */
+/* -------------------------------------------------- */
+.context-menu {
+    -fx-background-color: rgba(255, 255, 255, 0.95); /* branco translúcido */
+
+    -fx-border-width: 1.5px;
+    -fx-padding: 8px;
+    /* Removido o efeito de sombra para deixar mais simples */
+}
+
+/* Itens do menu dropdown */
+.context-menu .menu-item {
+    -fx-background-color: transparent;
+    -fx-text-fill: #034159;
+    -fx-font-weight: 600;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-cursor: hand;
+}
+
+.context-menu .menu-item:hover {
+    -fx-background-color: #e6f2f4;
+}
+
+/* Cor do texto dentro dos itens */
+.context-menu .menu-item .label {
+    -fx-text-fill: #034159;
+}

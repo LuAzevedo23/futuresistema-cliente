@@ -8,7 +8,7 @@
       xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.devlu.futuresistema_cliente.controller.controllerFX.RelatorioClienteFXController"
       styleClass="root, report-container"
-      stylesheets="@/css/styles.css"
+      stylesheets="@/css/gerenciadorClientesStyles.css"
       alignment="CENTER"
       spacing="20.0">
 

@@ -10,8 +10,10 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.ConfigurableApplicationContext;
@@ -133,8 +135,16 @@ public class GerenciadorClientesController implements Initializable, ClientManag
             AdicionarClienteFXController controller = loader.getController();
             controller.setCallback(this); // Passa a referência para este controlador (callback)
 
-            adicionarClienteTab.setContent(root);
-            mainTabPane.getSelectionModel().select(adicionarClienteTab); // Seleciona a aba
+            // adicionarClienteTab.setContent(root);
+            // mainTabPane.getSelectionModel().select(adicionarClienteTab); // Seleciona a aba
+
+            // Cria uma nova janela
+            Stage stage = new Stage();
+            stage.setTitle("Adicionar Cliente");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL); // Bloqueia interação com a janela principal até fechar esta
+            stage.showAndWait(); // Espera o fechamento da janela
+
         } catch (IOException e) {
             Notificacao.exibirMensagem("Erro", "Erro ao Abrir Formulário de Adição",
                     "Não foi possível carregar a tela de adição de cliente. Verifique se o arquivo 'adicionar-cliente.fxml' existe e está na pasta correta. Detalhes: " + e.getMessage(),
@@ -165,8 +175,16 @@ public class GerenciadorClientesController implements Initializable, ClientManag
                 controller.setCallback(this); // Passa a referência para este controlador (callback)
                 controller.setClienteParaEditar(clienteSelecionado); // Preenche os campos com os dados do cliente
 
-                editarClienteTab.setContent(root);
-                mainTabPane.getSelectionModel().select(editarClienteTab); // Seleciona a aba
+                //editarClienteTab.setContent(root);
+                //mainTabPane.getSelectionModel().select(editarClienteTab); // Seleciona a aba
+
+                // Cria uma nova janela
+                Stage stage = new Stage();
+                stage.setTitle("Editar Cliente");
+                stage.setScene(new Scene(root));
+                stage.initModality(Modality.APPLICATION_MODAL); // Bloqueia interação com a janela principal até fechar esta
+                stage.showAndWait(); // Espera o fechamento da janela
+
             } catch (IOException e) {
                 Notificacao.exibirMensagem("Erro", "Erro ao Abrir Formulário de Edição",
                         "Não foi possível carregar a tela de edição de cliente. Verifique se o arquivo 'atualizar-cliente.fxml' existe e está na pasta correta. Detalhes: " + e.getMessage(),
@@ -264,4 +282,38 @@ public class GerenciadorClientesController implements Initializable, ClientManag
         Stage stage = (Stage) mainTabPane.getScene().getWindow();
         stage.close();
     }
+
+    @FXML
+    private void abrirCadastroServico() {
+        ClienteDTO clienteSelecionado = clientesTable.getSelectionModel().getSelectedItem();
+
+        if (clienteSelecionado == null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Nenhum Cliente Selecionado");
+            alert.setHeaderText(null);
+            alert.setContentText("Por favor, selecione um cliente para cadastrar o serviço prestado.");
+            alert.showAndWait();
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/cadastroServico.fxml"));
+            loader.setControllerFactory(springContext::getBean); // ESSENCIAL para @Autowired funcionar
+            Parent root = loader.load();
+
+            ServicosPrestadosFXController controller = loader.getController();
+            controller.setCliente(clienteSelecionado);
+
+
+            Stage stage = new Stage();
+            stage.setTitle("Cadastrar Serviço Prestado");
+            stage.setScene(new Scene(root));
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.showAndWait();
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
 }

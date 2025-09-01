@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.devlu.futuresistema_cliente.controller.controllerFX.GerenciadorClientesController"
+            styleClass="root"
+            stylesheets="@/css/gerenciadorClientesStyles.css">
+
+    <top>
+        <VBox spacing="8" BorderPane.alignment="CENTER">
+            <Label text="Gerenciador de Clientes" styleClass="title"/>
+            <Separator />
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="12" BorderPane.alignment="CENTER">
+            <TabPane fx:id="mainTabPane" styleClass="tab-pane">
+                <tabs>
+                    <Tab text="Clientes" fx:id="clientesTab" closable="false">
+                        <content>
+                            <TableView fx:id="clientesTable" prefHeight="350" prefWidth="800" styleClass="table-view">
+                                <columns>
+                                    <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                                    <TableColumn fx:id="colNome" text="Nome" prefWidth="220"/>
+                                    <TableColumn fx:id="colEmail" text="Email" prefWidth="180"/>
+                                    <TableColumn fx:id="colTelefone" text="Telefone" prefWidth="120"/>
+                                    <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                                    <TableColumn fx:id="colEndereco" text="Endereço" prefWidth="260"/>
+                                </columns>
+                            </TableView>
+                        </content>
+                    </Tab>
+
+                    <Tab text="Adicionar Cliente" fx:id="adicionarClienteTab" closable="true"/>
+                    <Tab text="Editar Cliente" fx:id="editarClienteTab" closable="true"/>
+                </tabs>
+            </TabPane>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="12" alignment="CENTER_RIGHT">
+            <Button text="Adicionar" fx:id="btnAdicionar" styleClass="btn-primary" onAction="#adicionarCliente"/>
+            <Button text="Editar" fx:id="btnEditar" styleClass="btn-primary" onAction="#editarCliente"/>
+            <Button text="Excluir" fx:id="btnExcluir" styleClass="btn-primary" onAction="#excluirCliente"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Serviço Prestado" fx:id="btnServicoPrestado" styleClass="btn-primary" onAction="#abrirCadastroServico"/>
+            <Button text="Gerar Relatório" fx:id="btnRelatorioClientes" styleClass="btn-primary" onAction="#gerarRelatorioClientes"/>
+            <Button text="Fechar" fx:id="btnFechar" styleClass="btn-secondary" onAction="#fecharJanela"/>
+        </HBox>
+    </bottom>
+</BorderPane>

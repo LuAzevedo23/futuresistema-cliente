@@ -1,5 +1,6 @@
 package com.devlu.futuresistema_cliente;
 
+import com.devlu.futuresistema_cliente.controller.controllerFX.utilities.AppContext;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
@@ -28,16 +29,8 @@ public class AppLauncher extends Application {
      */
     @Override
     public void init() {
-        // Captura os argumentos da linha de comando
-        String[] args = getParameters().getRaw().toArray(new String[0]);
-        // Inicializa o contexto Spring Boot, executando a classe principal da sua aplicação Spring.
-        this.springContext = new SpringApplicationBuilder(FuturesistemaClienteApplication.class)
-                .run(args);
-
-        // *** NOVO AJUSTE CRUCIAL: IMPEDE O FECHAMENTO IMPLÍCITO DA JVM PELO JAVAFX ***
-        // Isso é fundamental para que o contexto Spring Boot (e o H2 Console) continue rodando
-        // mesmo que todas as janelas JavaFX sejam fechadas ou escondidas.
-        Platform.setImplicitExit(false);
+        springContext = new SpringApplicationBuilder(FuturesistemaClienteApplication.class).run();
+        AppContext.setApplicationContext(springContext);
     }
 
     /**
@@ -59,7 +52,7 @@ public class AppLauncher extends Application {
     private void showMainView(Stage primaryStage) {
         try {
             // Carrega o arquivo FXML da tela principal do gerenciador de clientes
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GerenciadorClientes.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/telaInicial.fxml"));
             // Define o Spring como fábrica de controladores, permitindo a injeção de dependências nos controladores JavaFX
             loader.setControllerFactory(springContext::getBean);
             Parent root = loader.load(); // Carrega a hierarquia de objetos da interface

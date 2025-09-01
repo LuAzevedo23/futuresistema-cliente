@@ -1,0 +1,53 @@
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Label?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.devlu.futuresistema_cliente.controller.controllerFX.ServicosPrestadosFXController"
+      spacing="10">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <Label text="Cadastrar Serviço Prestado" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="lblClienteNome" text="Cliente: "/>
+
+    <!-- Descrição -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Descrição do serviço:" minWidth="150"/>
+        <TextField fx:id="txtServico" HBox.hgrow="ALWAYS" promptText="Descrição do serviço..."/>
+    </HBox>
+
+    <!-- Observações -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Observações:" minWidth="150"/>
+        <TextArea fx:id="txtObservacoes" HBox.hgrow="ALWAYS" promptText="Observações..." prefRowCount="3"/>
+    </HBox>
+
+    <!-- Valor e Data -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Valor cobrado:" minWidth="150"/>
+        <TextField fx:id="txtValorCobrado" HBox.hgrow="ALWAYS" promptText="Valor"/>
+        <Label text="Data:" minWidth="50"/>
+        <DatePicker fx:id="dataServicoPicker" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <!-- Forma de pagamento -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Label text="Forma de pagamento:" minWidth="150"/>
+        <ComboBox fx:id="comboFormaPagamento" HBox.hgrow="ALWAYS" promptText="Forma de Pagamento"/>
+    </HBox>
+
+    <!-- Botão -->
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Salvar" onAction="#salvarServico" maxWidth="150"/>
+    </HBox>
+
+</VBox>

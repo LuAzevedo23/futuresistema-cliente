@@ -1,0 +1,25 @@
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.devlu.futuresistema_cliente.controller.controllerFX.ServicosPrestadosListFXController"
+        >
+
+    <Label text="Serviços Prestados" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <TableView fx:id="tabelaServicos">
+        <columns>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="120"/>
+            <TableColumn fx:id="colDescricao" text="Descrição" prefWidth="200"/>
+            <TableColumn fx:id="colObservacoes" text="Observações" prefWidth="200"/>
+            <TableColumn fx:id="colValor" text="Valor" prefWidth="100"/>
+            <TableColumn fx:id="colData" text="Data" prefWidth="100"/>
+            <TableColumn fx:id="colFormaPagamento" text="Forma de Pagamento" prefWidth="150"/>
+
+        </columns>
+    </TableView>
+
+    <Button text="Editar Selecionado" onAction="#editarSelecionado"/>
+
+</VBox>

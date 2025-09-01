@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.devlu.futuresistema_cliente.controller.controllerFX.TelaInicialFXController"
+
+            prefWidth="800.0" prefHeight="600.0">
+
+    <!-- 🔵 Barra de Menu -->
+    <top>
+        <MenuBar styleClass="menu-bar">
+
+            <!-- Menu Cliente -->
+            <Menu text="Cadastro">
+                <MenuItem text="Clientes" onAction="#abrirListaClientes"/>
+                <MenuItem text="Fornecedores" onAction="#abrirCadastroCliente"/>
+
+            </Menu>
+
+            <Menu text="Serviços">
+                <MenuItem text="Serviços Prestados" onAction="#abrirServicosPrestados"/>
+            </Menu>
+
+            <Menu text="Financeiro">
+                <MenuItem text="Relatório de Vendas" onAction="#abrirListaClientes"/>
+            </Menu>
+
+
+            <!-- Você pode adicionar mais menus aqui -->
+            <!-- <Menu text="Relatórios">...</Menu> -->
+
+        </MenuBar>
+    </top>
+
+    <!-- 🔵 Área Central -->
+    <center>
+        <StackPane fx:id="conteudoCentral" styleClass="main-content">
+            <!-- Aqui você pode trocar o conteúdo via código Java -->
+            <Label text="Bem-vindo ao Sistema de Clientes!" styleClass="welcome-label"/>
+        </StackPane>
+    </center>
+
+</BorderPane>
