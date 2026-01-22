@@ -51,7 +51,8 @@
             <Button text="Excluir" fx:id="btnExcluir" styleClass="btn-primary" onAction="#excluirCliente"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Serviço Prestado" fx:id="btnServicoPrestado" styleClass="btn-primary" onAction="#abrirCadastroServico"/>
-            <Button text="Gerar Relatório por Cliente" fx:id="btnRelatorioClientes" styleClass="btn-primary" onAction="#gerarRelatorioClientes"/>
+            <Button text="Gerar Relatório" fx:id="btnRelatorioClientes" styleClass="btn-primary" onAction="#gerarRelatorioClientes"/>
+            <Button text="Imprimir Relatório" fx:id="btnImprimirRelatorio" styleClass="btn-primary" onAction="#imprimirRelatorio"/>
             <Button text="Fechar" fx:id="btnFechar" styleClass="btn-secondary" onAction="#fecharJanela"/>
         </HBox>
     </bottom>

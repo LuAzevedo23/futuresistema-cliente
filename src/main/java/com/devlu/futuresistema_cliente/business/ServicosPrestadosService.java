@@ -106,5 +106,12 @@ public class ServicosPrestadosService {
         return mapper.toDTO(updated);
     }
 
+    // Renomeia este para deixar claro que retorna DTOs
+    public List<ServicosPrestadosDTO> findDTOsByClienteId(Long clienteId) {
+        return repository.findByClienteId(clienteId)
+                .stream()
+                .map(mapper::toDTO)
+                .collect(Collectors.toList());
+    }
 
 }

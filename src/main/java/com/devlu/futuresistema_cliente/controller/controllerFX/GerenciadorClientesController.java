@@ -316,4 +316,36 @@ public class GerenciadorClientesController implements Initializable, ClientManag
         }
     }
 
+    @FXML
+    private void imprimirRelatorio() {
+        ClienteDTO clienteSelecionado = clientesTable.getSelectionModel().getSelectedItem();
+        if (clienteSelecionado != null) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/relatorio-cliente-imprimir.fxml"));
+                loader.setControllerFactory(springContext::getBean);
+                Parent root = loader.load();
+
+                RelatorioClienteImprimirFXController controller = loader.getController();
+                controller.setCallback(this);
+                controller.carregarRelatorio(clienteSelecionado.getId());
+
+                Stage stage = new Stage();
+                stage.setTitle("Relatório para Impressão - " + clienteSelecionado.getNome());
+                stage.setScene(new Scene(root));
+                stage.initModality(Modality.APPLICATION_MODAL);
+                stage.show();
+
+            } catch (IOException e) {
+                Notificacao.exibirMensagem("Erro", "Erro ao Abrir Relatório",
+                        "Não foi possível abrir o relatório para impressão: " + e.getMessage(),
+                        Alert.AlertType.ERROR);
+                e.printStackTrace();
+            }
+        } else {
+            Notificacao.exibirMensagem("Aviso", "Nenhum Cliente Selecionado",
+                    "Selecione um cliente para imprimir o relatório.",
+                    Alert.AlertType.WARNING);
+        }
+    }
+
 }

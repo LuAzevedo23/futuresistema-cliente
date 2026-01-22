@@ -1,13 +1,18 @@
 package com.devlu.futuresistema_cliente.controller.controllerFX;
 
 import com.devlu.futuresistema_cliente.business.ClienteService;
+import com.devlu.futuresistema_cliente.business.ServicosPrestadosService;
 import com.devlu.futuresistema_cliente.controller.controllerFX.callbacks.ClientManagementCallback;
 import com.devlu.futuresistema_cliente.controller.dto.ClienteDTO;
+import com.devlu.futuresistema_cliente.controller.dto.ServicosPrestadosDTO;
 import com.devlu.futuresistema_cliente.entities.AuditEntry;
 import com.devlu.futuresistema_cliente.utils.Notificacao;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
@@ -35,6 +40,10 @@ public class RelatorioClienteFXController implements Initializable {
     private ClienteService clienteService;
 
     private ClientManagementCallback callback;
+
+    @Autowired
+    private ServicosPrestadosService servicosPrestadosService; // Injetar serviço de serviços prestados
+
 
     /**
      * ADIÇÃO: Método para injetar a referência do callback, permitindo o retorno à tela principal.
@@ -81,21 +90,25 @@ public class RelatorioClienteFXController implements Initializable {
                     reportContent.append("Status Endereço: ").append(cliente.getEndereco().getStatus() != null ? cliente.getEndereco().getStatus() : "N/A").append("\n");
                 }
 
-                List<AuditEntry> auditoria = clienteService.findAuditEntriesForClient(clientId);
-                if (!auditoria.isEmpty()) {
-                    reportContent.append("\n--- HISTÓRICO DE AUDITORIA ---\n");
-                    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-                    for (AuditEntry entry : auditoria) {
-                        reportContent.append("Data/Hora: ").append(entry.getTimestamp().format(formatter)).append("\n");
-                        reportContent.append("Entidade: ").append(entry.getEntityType()).append(" (ID: ").append(entry.getEntityId()).append(")\n");
-                        reportContent.append("Operação: ").append(entry.getOperationType()).append("\n");
-                        reportContent.append("Detalhes: ").append(entry.getDetails()).append("\n");
+                // --- SERVIÇOS PRESTADOS ---
+                List<ServicosPrestadosDTO> servicos = servicosPrestadosService.findDTOsByClienteId(clientId);
+
+                if (!servicos.isEmpty()) {
+                    reportContent.append("\n--- SERVIÇOS PRESTADOS ---\n");
+                    DateTimeFormatter dataFormatter = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+                    for (ServicosPrestadosDTO sp : servicos) {
+                        reportContent.append("Data: ").append(sp.getDataServico().format(dataFormatter)).append("\n");
+                        reportContent.append("Serviço: ").append(sp.getServicoRealizado()).append("\n");
+                        reportContent.append("Observações: ").append(sp.getObservacoes() != null ? sp.getObservacoes() : "N/A").append("\n");
+                        reportContent.append("Valor Cobrado: R$ ").append(sp.getValorCobrado()).append("\n");
+                        reportContent.append("Forma de Pagamento: ").append(sp.getFormaPagamento()).append("\n");
                         reportContent.append("---\n");
                     }
                 } else {
-                    reportContent.append("\n--- HISTÓRICO DE AUDITORIA ---\n");
-                    reportContent.append("Nenhuma entrada de auditoria encontrada para este cliente.\n");
+                    reportContent.append("\n--- SERVIÇOS PRESTADOS ---\n");
+                    reportContent.append("Nenhum serviço prestado encontrado para este cliente.\n");
                 }
+
 
                 relatorioTextArea.setText(reportContent.toString());
 
